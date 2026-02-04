@@ -12,3 +12,7 @@ node_modules
 */node_modules
 build
 dist
+onix/gateway_data/*
+onix/registry_data/* 
+onix/protocol-server-data/*
+onix/docker_data/*
