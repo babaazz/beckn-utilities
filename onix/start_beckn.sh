@@ -42,7 +42,14 @@ echo "${GREEN}................Installing required packages................${NC}"
 ./scripts/package_manager.sh
 echo "Package Installation is done"
 
+# Fail fast if Docker daemon is not reachable.
+if ! docker info >/dev/null 2>&1; then
+    echo "${RED}Docker daemon is not running or not reachable. Start Docker and re-run.${NC}"
+    exit 1
+fi
+
 export COMPOSE_IGNORE_ORPHANS=1
+export PREFER_LOCALHOST=1
 
 echo "${GREEN}................Installing Registry service................${NC}"
 start_container registry
@@ -77,7 +84,7 @@ echo "Sandbox installation successful"
 
 echo "${GREEN}................Installing Webhook................${NC}"
 start_container "sandbox-webhook"
-sleep
+sleep 5
 echo "Webhook installation successful"
 
 echo "${GREEN}................Installing Protocol Server for BPP................${NC}"

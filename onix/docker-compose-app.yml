@@ -23,7 +23,7 @@ services:
     networks:
       - beckn_network
     ports:
-      - "6379:6379"
+      - "6380:6379"
     volumes:
       - ./docker_data/redis_DB:/data
 
@@ -34,7 +34,7 @@ services:
     networks:
       - beckn_network
     ports:
-      - "5672:5672"
+      - "5673:5672"
       - "15672:15672"
     environment:
       AMQP_URL: "amqp://queue_service?connection_attempts=3&retry_delay=5"
